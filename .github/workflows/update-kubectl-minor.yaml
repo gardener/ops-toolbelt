@@ -53,7 +53,7 @@ jobs:
       - name: Get GitHub token
         if: steps.version.outputs.update_needed == 'true'
         id: token
-        uses: gardener/cc-utils/.github/actions/github-auth@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
+        uses: gardener/cc-utils/.github/actions/github-auth@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
         with:
           token-server: ${{ vars.FEDERATED_GITHUB_ACCESS_TOKEN_SERVER }}
           repositories: ${{ github.event.repository.name }}
@@ -63,7 +63,7 @@ jobs:
 
       - name: Create pull request
         if: steps.version.outputs.update_needed == 'true'
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8
         with:
           token: ${{ steps.token.outputs.token }}
           commit-message: "Update kubectl minor version to ${{ steps.version.outputs.new_version }}"
